@@ -41,21 +41,22 @@
 <li>Analyse the templates provided by top monitoring tools (grafana, dynatrace etc.)</li>
 </ol>
 <img src="/break-down-task.png" alt="Breaking down Performance monitoring into Reliability, Performance, API monitoring and Traffic" style="width:100%;border-radius:8px;margin:24px 0;">
-<p>Based on our research we decided to break down this top task - Performance monitoring to three areas:</p>
+<p>Based on our research we decided to break down this top task - Performance monitoring to four areas:</p>
 <ol>
 <li>Reliability</li>
 <li>Performance</li>
-<li>Usage</li>
+<li>API monitoring</li>
+<li>Traffic</li>
 </ol>
 <p>In this case study we’ll only look into Performance monitoring. I proposed breaking the performance area into:</p>
 <ol>
 <li>Load times - directed by me</li>
 <li>Client setup analysis - owned by me</li>
-<li>Slow entities (boards, filters, pages) - delegated to another designer</li>
+<li>Entity monitoring (Boards in Jira, Pages in Confluence) - delegated to another designer</li>
 </ol>
-<p>Our design strategy:</p>
+<p>Design strategy:</p>
 <ol>
-<li>develop the solution at two levels: org level in atlassian administration and app level in app administration for each app like Jira or Confluence. In the org level we’ll be reporting across the entire org and at the app level it’s going to be just for that particular app.</li>
+<li>Develop the solution at two levels: org level in atlassian administration and app level in app administration for each app like Jira or Confluence. In the org level we’ll be reporting across the entire org and at the app level it’s going to be just for that particular app.</li>
 <li>Insights and recommendations scoped to the level. An org admin typically performs actions that affect the entire org and accordingly app admin’s actions affect just that app. Hence I decided to show relevant insights scoped to the right level for actionability. For example: Optimizing boards can be done by app admin, org admin simply has no visibility into the app to do any actions there.</li>
 </ol>
 <img src="/design-strategy-org-product.png" alt="Design strategy: org level and product level architecture" style="width:100%;border-radius:8px;margin:24px 0;">
