@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>User setup cards — demo</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+
+  :root {
+    --color-surface: #FFFFFF;
+    --color-text: #292A2E;
+    --color-text-subtle: #505258;
+    --color-border: rgba(11, 18, 14, 0.14);
+    --color-border-bold: #7D818A;
+    --color-bg-neutral-subtle: #F1F2F4;
+    --color-bg-neutral-subtle-hovered: rgba(5, 21, 36, 0.059);
+
+    --radius-medium: 0.375rem;
+    --radius-large: 0.5rem;
+
+    --space-050: 0.25rem;
+    --space-075: 0.375rem;
+    --space-100: 0.5rem;
+    --space-150: 0.75rem;
+    --space-200: 1rem;
+    --space-300: 1.5rem;
+    --space-400: 2rem;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', 'Atlassian Sans', system-ui, sans-serif;
+    font-size: 0.875rem;
+    color: var(--color-text);
+    background: var(--color-surface);
+    line-height: 1.25rem;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button { font-family: inherit; cursor: pointer; }
+
+  .page {
+    min-height: 100vh;
+    background: var(--color-surface);
+    padding: var(--space-400);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  .column {
+    width: 500px;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-300);
+  }
+
+  /* ─── Switcher ─────────────────────────────────────────── */
+  .switcher {
+    display: inline-flex;
+    align-self: center;
+    padding: var(--space-050);
+    gap: var(--space-050);
+    background: var(--color-bg-neutral-subtle);
+    border-radius: var(--radius-large);
+  }
+
+  .switcher button {
+    padding: var(--space-075) var(--space-200);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+    color: var(--color-text-subtle);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--radius-medium);
+    transition: background 120ms ease, color 120ms ease;
+  }
+
+  .switcher button[aria-selected="true"] {
+    font-weight: 600;
+    color: var(--color-text);
+    background: var(--color-surface);
+    border-color: var(--color-border);
+    box-shadow: 0 1px 1px rgba(9, 30, 66, 0.12);
+  }
+
+  /* ─── Card ─────────────────────────────────────────────── */
+  .card {
+    padding: var(--space-300);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-large);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-200);
+  }
+
+  .card__title-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-100);
+  }
+
+  .card__title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-text);
+    line-height: 1.25rem;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.125rem 0.375rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1rem;
+    color: #9E4C00;
+    background: #FCE4A6;
+    border: 1px solid #E06C00;
+    border-radius: 0.25rem;
+    white-space: nowrap;
+  }
+
+  .status {
+    display: flex;
+    gap: var(--space-200);
+    align-items: flex-start;
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    margin-inline: calc(-1 * var(--space-300));
+    padding-inline: var(--space-300);
+    padding-block: var(--space-200);
+    margin-block-end: var(--space-200);
+  }
+
+  .status svg { flex-shrink: 0; }
+
+  .status__body { display: flex; flex-direction: column; gap: var(--space-100); }
+  .status__heading { font-size: 0.875rem; font-weight: 600; color: var(--color-text); line-height: 1.25rem; }
+  .status__desc { font-size: 0.875rem; color: var(--color-text); line-height: 1.25rem; }
+
+  .data { display: flex; gap: var(--space-200); align-items: flex-start; }
+  .data svg { flex-shrink: 0; }
+  .legend { flex: 1; min-width: 0; }
+
+  .legend__head {
+    display: flex;
+    justify-content: space-between;
+    margin-block-end: var(--space-075);
+  }
+  .legend__head span { font-size: 0.75rem; font-weight: 600; color: var(--color-text-subtle); }
+
+  .legend__rows { display: flex; flex-direction: column; gap: var(--space-075); }
+
+  .legend__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-100);
+  }
+
+  .legend__label { display: flex; align-items: center; gap: var(--space-075); min-width: 0; }
+  .legend__swatch { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
+  .legend__text { font-size: 0.75rem; color: var(--color-text); line-height: 1rem; }
+  .legend__text b { font-weight: 500; }
+
+  .legend__p75 {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-text);
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .card__action { margin-block-start: var(--space-050); }
+  .card__action button {
+    padding: var(--space-075) var(--space-150);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-text-subtle);
+    background: transparent;
+    border: 1px solid var(--color-border-bold);
+    border-radius: var(--radius-medium);
+    line-height: 1.25rem;
+  }
+  .card__action button:hover { background: var(--color-bg-neutral-subtle-hovered); }
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="column">
+      <div class="switcher" role="tablist" aria-label="User setup card state">
+        <button type="button" role="tab" data-key="investigate" aria-selected="true">Investigate</button>
+        <button type="button" role="tab" data-key="assure" aria-selected="false">Assure</button>
+        <button type="button" role="tab" data-key="inconclusive" aria-selected="false">Inconclusive</button>
+      </div>
+      <div id="card-mount"></div>
+    </div>
+  </div>
+
+<script>
+  // ─── Palette ──────────────────────────────────────────────
+  var CAT1 = '#357DE8', CAT3 = '#BF63F3', CAT5 = '#1558BC';
+
+  // ─── Data (one metric per switcher state) ─────────────────
+  var METRICS = {
+    investigate: {
+      title: 'Network speed',
+      status: 'investigate',
+      statusHeading: 'Performance impact',
+      statusDescription: 'Basic setups increase load times by ~1.5s compared to optimal ones.',
+      segments: [
+        { label: 'Optimal (\u2265100 Mbps)', percentage: 61, p75: 2.1, color: CAT1 },
+        { label: 'Adequate (10\u2013100 Mbps)', percentage: 29, p75: 2.7, color: CAT3 },
+        { label: 'Basic (<10 Mbps)', percentage: 10, p75: 3.6, color: CAT5 },
+      ],
+      actionLabel: 'Investigate network speeds',
+    },
+    assure: {
+      title: 'CPU core count',
+      status: 'optimal',
+      statusHeading: 'Optimal setup',
+      statusDescription: 'Supports fast load times across CPU configurations.',
+      segments: [
+        { label: 'Optimal (8+ cores)', percentage: 78, p75: 2.2, color: CAT1 },
+        { label: 'Adequate (4 cores)', percentage: 14, p75: 2.3, color: CAT3 },
+        { label: 'Basic (2 cores)', percentage: 8, p75: 2.4, color: CAT5 },
+      ],
+      actionLabel: 'Explore CPU core counts',
+    },
+    inconclusive: {
+      title: 'Operating system',
+      status: 'inconclusive',
+      statusHeading: 'Inconclusive data',
+      statusDescription: 'Low data volume or noise may be causing unexpected results.',
+      segments: [
+        { label: 'Optimal (MacOS)', percentage: 40, p75: 8.9, p75Uncertain: true, color: CAT1 },
+        { label: 'Adequate (Windows or Linux)', percentage: 60, p75: 7.9, p75Uncertain: true, color: CAT3 },
+      ],
+      actionLabel: 'Explore operating systems',
+    },
+  };
+
+  // ─── Icons (Material "mi" set — same as the app, via currentColor) ───
+  var ICON_CHECK = '<g fill="currentColor"><path d="M12 4a8 8 0 1 0 0 16a8 8 0 0 0 0-16M2 12C2 6.477 6.477 2 12 2s10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12m14.664-3.247a1 1 0 0 1 .083 1.411l-5.333 6a1 1 0 0 1-1.495 0l-2.666-3a1 1 0 0 1 1.494-1.328l1.92 2.159l4.586-5.16a1 1 0 0 1 1.411-.082"/></g>';
+  var ICON_INFO = '<g fill="currentColor"><path d="M12 4a8 8 0 1 0 0 16a8 8 0 0 0 0-16M2 12C2 6.477 6.477 2 12 2s10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12"/><path d="M12 10a1 1 0 0 1 1 1v6a1 1 0 1 1-2 0v-6a1 1 0 0 1 1-1m1.5-2.5a1.5 1.5 0 1 1-3 0a1.5 1.5 0 0 1 3 0"/></g>';
+  var ICON_WARN = '<g fill="currentColor"><path d="M12 14a1 1 0 0 1-1-1v-3a1 1 0 1 1 2 0v3a1 1 0 0 1-1 1m-1.5 2.5a1.5 1.5 0 1 1 3 0a1.5 1.5 0 0 1-3 0"/><path d="M10.23 3.216c.75-1.425 2.79-1.425 3.54 0l8.343 15.852C22.814 20.4 21.85 22 20.343 22H3.657c-1.505 0-2.47-1.6-1.77-2.931zM20.344 20L12 4.147L3.656 20z"/></g>';
+
+  function icon(status) {
+    var color = status === 'optimal' ? '#6A9A23' : status === 'inconclusive' ? '#357DE8' : '#E06C00';
+    var body = status === 'optimal' ? ICON_CHECK : status === 'inconclusive' ? ICON_INFO : ICON_WARN;
+    return '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="color:' + color + '">' + body + '</svg>';
+  }
+
+  var INFO_SM = '<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" style="color:#8C8F97;display:inline-block;vertical-align:middle">' + ICON_INFO + '</svg>';
+
+  // ─── Donut (same arc math as the app) ─────────────────────
+  function polar(cx, cy, r, deg) {
+    var rad = (deg - 90) * Math.PI / 180;
+    return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+  }
+  function arc(cx, cy, oR, iR, s, e) {
+    var o1 = polar(cx, cy, oR, s), o2 = polar(cx, cy, oR, e);
+    var i1 = polar(cx, cy, iR, e), i2 = polar(cx, cy, iR, s);
+    var large = e - s > 180 ? 1 : 0;
+    return 'M ' + o1.x + ' ' + o1.y +
+      ' A ' + oR + ' ' + oR + ' 0 ' + large + ' 1 ' + o2.x + ' ' + o2.y +
+      ' L ' + i1.x + ' ' + i1.y +
+      ' A ' + iR + ' ' + iR + ' 0 ' + large + ' 0 ' + i2.x + ' ' + i2.y + ' Z';
+  }
+  function donut(segments, size) {
+    size = size || 72;
+    var cx = size / 2, cy = size / 2, oR = size / 2 - 2, iR = oR * 0.58, cur = 0, paths = '';
+    segments.forEach(function (seg) {
+      var s = cur, span = seg.percentage / 100 * 360, e = s + span;
+      cur = e;
+      paths += '<path d="' + arc(cx, cy, oR, iR, s, e) + '" fill="' + seg.color + '" stroke="#FFFFFF" stroke-width="2" />';
+    });
+    return '<svg width="' + size + '" height="' + size + '" aria-hidden="true">' + paths + '</svg>';
+  }
+
+  // ─── Card ─────────────────────────────────────────────────
+  function renderCard(m) {
+    var rows = m.segments.map(function (seg) {
+      return '<div class="legend__row">' +
+        '<div class="legend__label">' +
+          '<span class="legend__swatch" style="background:' + seg.color + '"></span>' +
+          '<span class="legend__text">' + seg.label + ': <b>' + seg.percentage + '% of users</b></span>' +
+        '</div>' +
+        '<span class="legend__p75">' + (seg.p75Uncertain ? INFO_SM : '') + seg.p75.toFixed(1) + 's</span>' +
+      '</div>';
+    }).join('');
+
+    return '<section class="card">' +
+      '<div class="card__title-row">' +
+        '<h2 class="card__title">' + m.title + '</h2>' +
+        (m.status === 'investigate' ? '<span class="badge">Investigate</span>' : '') +
+      '</div>' +
+      '<div class="status">' +
+        icon(m.status) +
+        '<div class="status__body">' +
+          '<p class="status__heading">' + m.statusHeading + '</p>' +
+          '<p class="status__desc">' + m.statusDescription + '</p>' +
+        '</div>' +
+      '</div>' +
+      '<div class="data">' +
+        donut(m.segments, 72) +
+        '<div class="legend">' +
+          '<div class="legend__head"><span>Setup</span><span>P75 load time</span></div>' +
+          '<div class="legend__rows">' + rows + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="card__action"><button type="button">' + m.actionLabel + '</button></div>' +
+    '</section>';
+  }
+
+  // ─── Wire up switcher ─────────────────────────────────────
+  var mount = document.getElementById('card-mount');
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.switcher button'));
+
+  function select(key) {
+    tabs.forEach(function (t) { t.setAttribute('aria-selected', String(t.dataset.key === key)); });
+    mount.innerHTML = renderCard(METRICS[key]);
+  }
+
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () { select(t.dataset.key); });
+  });
+
+  select('investigate');
+</script>
+</body>
+</html>
